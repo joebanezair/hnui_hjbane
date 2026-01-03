@@ -1,0 +1,31 @@
+.responsive-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .responsive-row {
+    flex-direction: row;
+  }
+}
+
+/* globals.css */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE/Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+
+.img-hover:hover{
+  border: 2px solid #a5a5a57c;
+}
+
+.hover-profile:hover{
+  text-decoration: underline;
+  font-weight: bold;
+  cursor: pointer;
+}

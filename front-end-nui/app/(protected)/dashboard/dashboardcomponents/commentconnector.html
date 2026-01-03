@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Threaded Comment UI with Image & Email</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+    }
+
+    .comment-thread {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .comment {
+      display: flex;
+      position: relative;
+      margin-bottom: 20px;
+      padding-left: 40px;
+    }
+
+    .comment .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 10px;
+      object-fit: cover;
+    }
+
+    .comment .content {
+      background: #fff;
+      padding: 10px 15px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .comment .email {
+      font-size: 0.85em;
+      color: #555;
+      margin-top: 5px;
+    }
+
+    .comment.reply {
+      margin-left: 40px;
+    }
+
+    .comment.reply::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <div class="comment-thread">
+    <!-- Parent Comment -->
+    <div class="comment">
+      <img src="https://via.placeholder.com/40" alt="Philip H" class="avatar" />
+      <div class="content">
+        <strong>Philip H</strong><br />
+        Hindi s
+        <div class="email">philip@example.com</div>
+      </div>
+    </div>
+
+    <!-- Reply Comment -->
+    <div class="comment reply">
+      <img src="https://via.placeholder.com/40/007BFF/ffffff" alt="Reply User" class="avatar" />
+      <div class="content">
+        <strong>Reply User</strong><br />
+        I think you meant to say something in Hindi?
+        <div class="email">replyuser@example.com</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

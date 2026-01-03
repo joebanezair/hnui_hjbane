@@ -10,6 +10,12 @@ const LoginTextData = {
     NoAccount: "Don't have an account? Sign Up",
     NeedAnAccount: "Need an account? Sign Up",
     SignInWithGoogle: "Sign in with Google", 
+    NumberOfUsers:"Number of users : ",
+    PostHustla:"Post a Gig",
+    CreatedAt: "From : ",
+    LoadingGigs: "Loading Gigs....",
+    Description: "Description"
+
 }
 
 const SignupTextData = {
@@ -24,4 +30,9 @@ const SignupTextData = {
     SignInWithGoogle: "Sign in with Google", 
 }   
 
-export { LoginTextData, SignupTextData };
+const MainTarea = {
+    Lorem: "Post tasks that can help people earn, posting must adhere to terms and conditions",
+    Description: "Description"
+}
+
+export { LoginTextData, SignupTextData, MainTarea };

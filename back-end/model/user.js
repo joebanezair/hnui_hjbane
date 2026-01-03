@@ -6,7 +6,14 @@ const userSchema = new mongoose.Schema({
   lastName:  { type: String, required: true },
   email:     { type: String, required: true, unique: true },
   password:  { type: String, required: true },
-  terms:  { type: String, required: true },
+  terms:     { type: String, required: true },
+
+  // Avatar field for profile image
+  profileImage: {
+    type: String,   // store hashed filename or full URL
+    default: "",    // empty until user uploads
+  },
+
   resetToken: {
     token: String,
     used: { type: Boolean, default: false },
@@ -25,3 +32,4 @@ userSchema.methods.comparePassword = function (candidate) {
 };
 
 module.exports = mongoose.model('User', userSchema);
+ 

@@ -126,6 +126,7 @@ export default function UpdateSignUp() {
         color: "primary",
       });
 
+      window.location.href = "/dashboard"
       // Optional redirect
     } catch (error: any) {
       console.error("Registration error:", error.message);

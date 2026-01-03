@@ -3,7 +3,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-
+import "../(protected)/dashboard/dashboardcomponents/blog.css"
 // Helper function to decode JWT payload (without verifying signature).
 // It extracts the middle part of the token (payload) and parses it as JSON.
 function decodeToken(token: string) {
@@ -50,5 +50,5 @@ export default function ProtectedLayout({ children }: { children: React.ReactNod
   }, [router]);
 
   // 6. If token is valid and not expired → render children
-  return <>{children}</>;
+  return <div className="scrollbar-hide">{children}</div>;
 }

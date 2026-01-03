@@ -1,161 +1,262 @@
-import { Button, ButtonGroup } from "@heroui/button";
-import { Link } from "@heroui/link";
-import { Navbar, NavbarBrand, NavbarContent, NavbarItem } from "@heroui/navbar";
+"use client";
+
+import { Button } from "@heroui/button";
+import { Navbar, NavbarBrand, NavbarContent, NavbarItem, NavbarMenu, NavbarMenuItem } from "@heroui/navbar";
 import { siteConfig } from "../config/site";
-import { Logo } from "./icons";
-import { BellRing, Home, ListTodo, MapPin, MessageCircle, TextSearch, UserRound, UserRoundPen } from "lucide-react";
-import { User } from "@heroui/user";
+import { BellRing, Home, Link, ListTodo, MapPin, MessageCircle, UserRoundPen } from "lucide-react";
 import { Avatar } from "@heroui/avatar";
 import { Tooltip } from "@heroui/tooltip";
-import { Card } from "@heroui/card";
-import { Input } from "@heroui/input";
+import { useRouter } from "next/navigation";
+import { RxHamburgerMenu } from "react-icons/rx";
+import { useEffect, useState } from "react";
+import { FaSearch } from "react-icons/fa";
+// import ChatComponentDrawer from "../../dashboard/dashboardcomponents/chat/ChatComponentDrawer";
 
-export const AcmeLogo = () => {
-    return (
-        <svg fill="none" height="36" viewBox="0 0 32 32" width="36">
-            <path
-                clipRule="evenodd"
-                d="M17.6482 10.1305L15.8785 7.02583L7.02979 22.5499H10.5278L17.6482 10.1305ZM19.8798 14.0457L18.11 17.1983L19.394 19.4511H16.8453L15.1056 22.5499H24.7272L19.8798 14.0457Z"
-                fill="currentColor"
-                fillRule="evenodd"
-            />
-        </svg>
-    );
-}; 
+export const AcmeLogo = () => ( //w-36
+    <svg fill="none" height="39" viewBox="0 0 32 32" width="39">
+        <path
+            clipRule="evenodd"
+            d="M17.6482 10.1305L15.8785 7.02583L7.02979 22.5499H10.5278L17.6482 10.1305ZM19.8798 14.0457L18.11 17.1983L19.394 19.4511H16.8453L15.1056 22.5499H24.7272L19.8798 14.0457Z"
+            fill="currentColor"
+            fillRule="evenodd"
+        />
+    </svg>
+);
 
 const LogoComponent = (
     <div className="flex flex-row gap-0 items-center">
-      
-        {/* Mobile version: visible on small screens only */}
+        {/* Mobile */}
         <div className="flex sm:hidden">
-            <Button
-                variant="ghost"
-                color="primary"
-                radius="sm"
-                id="MainLogoHustla"
-                isIconOnly
-                size="sm"
-                style={{ borderWidth: 0 }}
-            >
+            <Button variant="ghost" color="success" radius="sm" isIconOnly size="sm" style={{ borderWidth: 0 }}>
                 <AcmeLogo />
             </Button>
         </div>
 
-        {/* Desktop version: visible on sm+ screens */}
+        {/* Desktop */}
         <div className="hidden sm:flex">
             <Button
-                variant="ghost"
-                color="primary"
+                variant="bordered" className="bg-gradient-to-r from-green-500 to-yellow-400 border border-gray-700"
+                color="success"
                 radius="full"
-                id="MainLogoHustla"
-                size="sm"
-                style={{ paddingLeft: 5, paddingRight: 13, border: "none" }}
+                size="md"
+                style={{ paddingLeft: 5, color: "white", paddingRight: 13, borderWidth: 2, border: "" }}
             >
                 <AcmeLogo />
-                <p className="font-bold text-inherit text-sm" style={{ marginLeft: -8 }}>{siteConfig.name}</p>
+                <p className="font-bold text-inherit text-lg" style={{ marginLeft: -8 }}>
+                    {siteConfig.name}
+                </p>
             </Button>
         </div>
     </div>
 );
 
-const ProFile = (<>
-    <Avatar isBordered
-        style={{ cursor: "pointer" }} size="sm" color="primary" src="https://i.pravatar.cc/150?u=a04258a2462d826712d" />
-</>);
-
 const navItems = [
-    { icon: <Home />, active: false, toolTip: "Home" },
-    { icon: <MessageCircle />, active: false, toolTip: "Messages" },
-    { icon: <MapPin />, active: true, toolTip: "Task Map" },   // mark active
-    { icon: <ListTodo />, active: false, toolTip: "TO-DO" },
-    { icon: <BellRing />, active: false, toolTip: "Notifications" },
-];
-const navItemsSmallScreen = [
-    { icon: <Home />, active: false, toolTip: "Home" },
-    { icon: <MapPin />, active: true, toolTip: "Task Map" },   // mark active
-    { icon: <BellRing />, active: false, toolTip: "Notifications" },
-    { icon: <ListTodo />, active: false, toolTip: "TO-DO" },
-    { icon: <UserRoundPen />, active: false, toolTip: "Profile" }
+    { icon: <Home />, toolTip: "Home", path: "/dashboard" },
+    { icon: <MessageCircle />, toolTip: "Messages", path: "/messages" },
+    { icon: <MapPin />, toolTip: "Task Map", path: "/map" },
+    { icon: <ListTodo />, toolTip: "TO-DO", path: "/todo" },
+    { icon: <BellRing />, toolTip: "Notifications", path: "/notifications" },
 ];
 
 const rightItems = [
-    { icon: <UserRoundPen />, active: false, toolTip: "Profile" },
+    { icon: <UserRoundPen />, toolTip: "Profile", path: "/profile" },
 ];
 
-const MainNavigation = (<>
-    <NavbarContent className="hidden sm:flex gap-10" justify="start">
-        {navItems.map((item, index) => (
-            <NavbarItem key={index} isActive={item.active}>
-                <Tooltip content={item.toolTip} placement="bottom">
-                    <Button
-                        color="primary"
-                        radius="md"
-                        size="sm"
-                        className="border-none"
-                        variant="ghost"
-                        isIconOnly
-                        style={{ padding: 7 }}
-                    >
-                        {item.icon}
-                    </Button>
-                </Tooltip>
-            </NavbarItem>
-        ))}
-    </NavbarContent>
-    <NavbarContent className="w-full flex sm:hidden" justify="center">
-        {navItemsSmallScreen.map((item, index) => (
-            <NavbarItem key={index} isActive={item.active}>
-                <Tooltip content={item.toolTip} placement="bottom">
-                    <Button
-                        color="primary"
-                        radius="md"
-                        size="md"
-                        className="border-none"
-                        variant="ghost"
-                        isIconOnly
-                        style={{ padding: 10 }}
-                    >
-                        {item.icon}
-                    </Button>
-                </Tooltip>
-            </NavbarItem>
-        ))}
-    </NavbarContent>
-</>);
-
-const MainNavBar = (<>
-    <Navbar isBordered className="hidden sm:flex w-full px-0 mx-0" isBlurred={false}>
-        <NavbarBrand className="flex flex-start hidden sm:flex">
-            {LogoComponent}
-        </NavbarBrand>
-        {MainNavigation}
-        <NavbarContent className="hidden sm:flex" justify="end">
-            {rightItems.map((item, index) => (
-                <NavbarItem key={index}>
-                    <Tooltip content={item.toolTip} placement="bottom">
-                        <Button
-                            color="primary"
-                            radius="md"
-                            size="sm"
-                            className="border-none"
-                            variant="ghost"
-                            isIconOnly
-                            style={{ padding: 7 }}>
-                            {item.icon}
-                        </Button>
-                    </Tooltip>
-                </NavbarItem>
-            ))}
-        </NavbarContent>
-    </Navbar>
-    <Navbar isBordered style={{ width: "100%", padding: -20 }} className="w-full flex sm:hidden w-full px-0 mx-0" isBlurred={false}>
-        {MainNavigation}
-    </Navbar>
-</>)
-
+const rightItemSmall = [
+    { icon: <UserRoundPen />, toolTip: "Profile", path: "/profile" },
+];
+const navItemsSmall = [
+    { icon: <Home />, toolTip: "Home", path: "/dashboard" },
+    { icon: <ListTodo />, toolTip: "TO-DO", path: "/todo" },
+    { icon: <BellRing />, toolTip: "Notifications", path: "/notifications" },
+];
 
 export default function NavigationBar() {
+    const router = useRouter();
+
+    // usdata
+    const [profile, setProfile] = useState<any>(null);
+    const [editing, setEditing] = useState(false);
+    const [formData, setFormData] = useState({ firstName: "", lastName: "" });
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+    const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "";
+    useEffect(() => {
+        const fetchProfile = async () => {
+            const token = localStorage.getItem("token");
+            if (!token) {
+                setLoading(false);
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/auth/profile`, {
+                    method: "GET",
+                    headers: { Authorization: `Bearer ${token}` },
+                });
+
+                if (!response.ok) throw new Error("Failed to fetch profile");
+
+                const data = await response.json();
+                setProfile(data);
+                setFormData({
+                    firstName: data.firstName || "",
+                    lastName: data.lastName || "",
+                });
+            } catch (err: any) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchProfile();
+    }, [API_BASE]);
+    // usdata
+
+    return (
+        <>
+            {/* Desktop Navbar */}
+            <Navbar style={{ borderBottomWidth: 1, borderStyle: "solid" }} isBordered className="hidden bg-green-0 items-center border-b border-gray-300 sm:flex w-full px-0 mx-0" isBlurred={false}>
+                <NavbarBrand className="flex flex-start hidden sm:flex">{LogoComponent}</NavbarBrand>
+                <NavbarContent className="hidden sm:flex gap-9" justify="start">
+                    <NavbarItem className="w-full ">
+                        <MainSearBarDesign />
+                    </NavbarItem>
+                </NavbarContent>
+                <NavbarContent className="hidden sm:flex" justify="end">
+                    {profile && (<>
+                        {rightItems.map((item, index) => (
+                            <NavbarItem key={index}>
+                                <Tooltip content={item.toolTip} placement="bottom">
+                                    {/* <Button
+                                        color="success"
+                                        radius="full"
+                                        size="sm"
+                                        className="border-gray-700 bg-black"
+                                        variant="solid"
+                                        isIconOnly
+                                        style={{ borderWidth: 3, padding: 7, color: "white" }}
+                                        onClick={() => router.push(item.path)}
+                                    >
+                                        {item.icon}
+                                    </Button> */}
+                                    {/* {profile?.firstName + " " + profile?.lastName} */}
+                                    <div className="flex flex-row gap-3 items-center">
+                                        <div>
+                                            <Avatar
+                                                radius="full"
+                                                size="md"
+                                                className="cursor-pointer"
+                                                color="primary"
+                                                onClick={() => {
+                                                }}
+                                                src={
+                                                    profile?.profileImage
+                                                        ? `${API_BASE.replace("/api", "")}${profile.profileImage}`
+                                                        : "https://heroui.com/avatars/avatar-1.png"
+                                                }
+                                                style={{ backgroundSize: "cover" }}
+                                            />
+                                        </div>
+                                        <div className="flex flex-col gap-0">
+                                            <p className="text-x font-bold"><span className="text-green-400 ">{profile?.firstName+' '}</span>{profile?.lastName}</p>
+                                            <p className="text-xs" style={{marginTop: -4}}>{`Email: `+profile?.email}</p>
+                                        </div>
+                                    </div>
+                                </Tooltip>
+                            </NavbarItem>
+                        ))}
+                    </>)}
+                </NavbarContent>
+            </Navbar>
+
+            {/* Mobile Navbar */}
+            <Navbar isBordered className="w-full flex sm:hidden px-0 mx-0" isBlurred={false}>
+                <NavbarContent>
+                    <div className="w-full flex sm:hidden justify-center gap-4">
+                        {navItemsSmall.map((item, index) => (
+                            <NavbarItem key={index}>
+                                <Tooltip content={item.toolTip} placement="bottom">
+                                    <Button
+                                        color="primary"
+                                        radius="md"
+                                        size="md"
+                                        className="border-none"
+                                        variant="ghost"
+                                        isIconOnly
+                                        style={{ padding: 10 }}
+                                        onClick={() => (window.location.href = item.path)}
+                                    >
+                                        {item.icon}
+                                    </Button>
+                                </Tooltip>
+                            </NavbarItem>
+                        ))}
+
+                        {rightItemSmall.map((item, index) => (
+                            <NavbarItem key={index}>
+                                <Tooltip content={item.toolTip} placement="bottom">
+                                    <Button
+                                        color="primary"
+                                        radius="md"
+                                        size="md"
+                                        className="border-none"
+                                        variant="ghost"
+                                        isIconOnly
+                                        style={{ padding: 10 }}
+                                        onClick={() => (window.location.href = item.path)}
+                                    >
+                                        {item.icon}
+                                    </Button>
+                                </Tooltip>
+                            </NavbarItem>
+                        ))}
+                    </div>
+
+                    <NavbarMenu>
+                        {rightItemSmall.map((item, index) => (
+                            <NavbarMenuItem key={`${item}-${index}`}>
+                                <Link
+                                    className="w-full"
+                                    color={
+                                        index === 2 ? "primary" : index === rightItemSmall.length - 1 ? "danger" : "foreground"
+                                    }
+                                    href="#"
+                                    size="lg"
+                                >
+                                    {item.icon}
+                                </Link>
+                            </NavbarMenuItem>
+                        ))}
+                    </NavbarMenu>
+                </NavbarContent>
+            </Navbar>
+        </>
+    );
+}
+
+
+export const MainSearBarDesign = () => {
+    const [query, setQuery] = useState("");
+
     return (<>
-        {MainNavBar}
-    </>);
+        <div style={{border:"none" }} className="flex flex-row gap-1 w-full
+      rounded-lg border bg-gray-100 
+      items-center p-1">
+            <input
+                type="text"
+                color="primary"
+                placeholder="Search..."
+                style={{ borderStyle: "dashed" }}
+                className="w-full text-sm p-1.5 
+               rounded-lg border border-gray-700 
+               focus:outline-none"
+            />
+            <Button isIconOnly radius="full" style={{ borderWidth: 3 }} onClick={() => console.log("Search:", query)}
+                className="border border-gray-700 bg-black" color="success" variant="flat" size="sm">
+                <FaSearch color="white" />
+            </Button>
+        </div>
+    </>)
 }
